@@ -25,7 +25,10 @@ const EN = {
   "运动 · 私教配套": "Fitness · PT Package", "产品 · 配套促销": "Product · Bundle Promo", "电工 · 服务推广": "Electrical · Service Ad",
   "运动 · 健身科普": "Fitness · Explainer", "中医 · 服务介绍": "TCM · Service Intro", "教育 · 课程介绍": "Education · Course Intro",
   "宠物 · 门店介绍": "Pet · Store Intro", "电工 · 服务介绍": "Electrical · Service Intro", "运动 · 门店介绍": "Fitness · Gym Tour",
-  "电工 · 案例展示": "Electrical · Case Study", "产品 · 品牌故事": "Product · Brand Story", "中医 · 小红书风格": "TCM · Xiaohongshu Style", "教育 · 品牌介绍": "Education · Brand Story", "宠物 · 品牌介绍": "Pet · Brand Story"
+  "电工 · 案例展示": "Electrical · Case Study", "产品 · 品牌故事": "Product · Brand Story", "中医 · 小红书风格": "TCM · Xiaohongshu Style", "教育 · 品牌介绍": "Education · Brand Story", "宠物 · 品牌介绍": "Pet · Brand Story",
+  "运动 · 客户见证": "Fitness · Testimonial", "纯 AI 制作": "100% AI-made",
+  "纯 AI 制作的招生影片": "Recruitment videos made entirely with AI",
+  "这两支 AEG 学员招募影片全程用 AI 制作，没有实地拍摄。同样能讲清楚课程、吸引家长报名，制作更快，成本更低。": "These two AEG recruitment videos were made end to end with AI, with no on-site filming. They still explain the course clearly and get parents to sign up, faster and at a lower cost."
 };
 const zhText = new WeakMap();
 let lang = 'zh';
@@ -69,8 +72,8 @@ function cardHTML(it, i, type) {
   // wide (landscape) videos use the larger thumbnail so a full-width card stays sharp
   const cover = type === 'videos' ? `https://img.youtube.com/vi/${esc(it.youtube)}/${it.wide ? 'maxresdefault' : 'hqdefault'}.jpg`
     : type === 'ads' ? it.img : (it.cover || it.imgs[0]);
-  const overlay = type === 'videos' ? `<div class="work-play">${ICONS.play}</div>`
-    : type === 'carousels' ? `<div class="work-badge">${ICONS.stack.replace('<svg', '<svg width="11" height="11"')} ${it.imgs.length}</div>` : '';
+  const overlay = (it.ai ? `<span class="ai-badge">✦ ${t('纯 AI 制作')}</span>` : '') + (type === 'videos' ? `<div class="work-play">${ICONS.play}</div>`
+    : type === 'carousels' ? `<div class="work-badge">${ICONS.stack.replace('<svg', '<svg width="11" height="11"')} ${it.imgs.length}</div>` : '');
   // ads and carousels come in mixed ratios: show the whole image over a blurred copy instead of cropping it
   const backdrop = type !== 'videos' ? `<img class="work-thumb-bg" src="${esc(cover)}" alt="" aria-hidden="true" loading="lazy">` : '';
   const fallback = it.wide ? ` onerror="this.onerror=null;this.src='https://img.youtube.com/vi/${esc(it.youtube)}/hqdefault.jpg'"` : '';
@@ -87,8 +90,16 @@ function render() {
   const { type, items } = window.WORK;
   const grid = document.getElementById('work-grid');
   grid.dataset.type = type;
-  grid.innerHTML = items.map((it, i) => cardHTML(it, i, type)).join('');
+  // ai: true items go into the separate "100% AI" block when the page has one
+  const aiGrid = document.getElementById('work-grid-ai');
+  const inAi = it => !!(aiGrid && it.ai);
+  grid.innerHTML = items.map((it, i) => inAi(it) ? '' : cardHTML(it, i, type)).join('');
   revealAll(grid.children);
+  if (aiGrid) {
+    aiGrid.dataset.type = type;
+    aiGrid.innerHTML = items.map((it, i) => inAi(it) ? cardHTML(it, i, type) : '').join('');
+    revealAll(aiGrid.children);
+  }
 }
 
 // ===== LIGHTBOX =====
