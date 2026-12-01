@@ -28,7 +28,7 @@ const EN = {
   "电工 · 案例展示": "Electrical · Case Study", "产品 · 品牌故事": "Product · Brand Story", "中医 · 小红书风格": "TCM · Xiaohongshu Style", "教育 · 品牌介绍": "Education · Brand Story", "宠物 · 品牌介绍": "Pet · Brand Story",
   "运动 · 客户见证": "Fitness · Testimonial", "纯 AI 制作": "100% AI-made",
   "纯 AI 制作的招生影片": "Recruitment videos made entirely with AI",
-  "这两支 AEG 学员招募影片全程用 AI 制作，没有实地拍摄。同样能讲清楚课程、吸引家长报名，制作更快，成本更低。": "These two AEG recruitment videos were made end to end with AI, with no on-site filming. They still explain the course clearly and get parents to sign up, faster and at a lower cost."
+  "这两支 AEG 学员招募影片全程用 AI 制作，没有实地拍摄。卡通画面更能抓住小学生的注意力，吸引他们报名；客户反馈影片质量更高，互动效果也很好。": "These two AEG recruitment videos were made end to end with AI, with no on-site filming. The animated look grabs primary-school kids' attention and gets them to sign up, and the client says the quality is higher and the engagement is great."
 };
 const zhText = new WeakMap();
 let lang = 'zh';
@@ -72,8 +72,8 @@ function cardHTML(it, i, type) {
   // wide (landscape) videos use the larger thumbnail so a full-width card stays sharp
   const cover = type === 'videos' ? `https://img.youtube.com/vi/${esc(it.youtube)}/${it.wide ? 'maxresdefault' : 'hqdefault'}.jpg`
     : type === 'ads' ? it.img : (it.cover || it.imgs[0]);
-  const overlay = (it.ai ? `<span class="ai-badge">✦ ${t('纯 AI 制作')}</span>` : '') + (type === 'videos' ? `<div class="work-play">${ICONS.play}</div>`
-    : type === 'carousels' ? `<div class="work-badge">${ICONS.stack.replace('<svg', '<svg width="11" height="11"')} ${it.imgs.length}</div>` : '');
+  const overlay = type === 'videos' ? `<div class="work-play">${ICONS.play}</div>`
+    : type === 'carousels' ? `<div class="work-badge">${ICONS.stack.replace('<svg', '<svg width="11" height="11"')} ${it.imgs.length}</div>` : '';
   // ads and carousels come in mixed ratios: show the whole image over a blurred copy instead of cropping it
   const backdrop = type !== 'videos' ? `<img class="work-thumb-bg" src="${esc(cover)}" alt="" aria-hidden="true" loading="lazy">` : '';
   const fallback = it.wide ? ` onerror="this.onerror=null;this.src='https://img.youtube.com/vi/${esc(it.youtube)}/hqdefault.jpg'"` : '';
