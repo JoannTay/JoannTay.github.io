@@ -23,7 +23,6 @@
     $('cl').innerHTML = C.filter(c => f === '全部' || c.g === f).map(c => `<tr${c.h ? ` data-href="${c.h}"` : ''}><td><b>${c.h ? `<a href="${c.h}">${c.n}</a>` : c.n}</b><small>${c.s}</small></td><td data-l="配套" class="w">${c.p}</td><td data-l="做到" class="w">${c.st}</td><td class="n w" data-l="近 7 天询问">${c.l ?? '—'}</td><td class="n w" data-l="每个询问">${c.c}</td><td class="n w" data-l="续期">${c.d}</td><td class="s"><span class="tag ${c.k[0]}">${c.k[1]}</span></td></tr>`).join(''); };
   $('filters').onclick = e => { if (e.target.dataset.f) { f = e.target.dataset.f; list(); } };
   $('cl').onclick = e => { const r = e.target.closest('tr[data-href]'); if (r) location.href = r.dataset.href; }; list();
-  const T = (t, rows) => `<div><h3>${t}</h3><table><tbody>${rows.map(r => `<tr><td><b>${r[0]}</b><br><small style="color:var(--mut);font-size:14px">${r[2]}</small></td><td class="n"><b>${r[1]}</b></td></tr>`).join('')}</tbody></table></div>`;
-  $('pk').innerHTML = T('广告配套', [['ADS ONLY（LITE）', 'RM600 / 月', '最多 3 个 campaign，客户自己有素材'], ['7-DAY TRIAL', 'RM688 / 7 天', '最多 3 个 campaign，含广告图和懒人包'], ['STARTER', 'RM1,099 / 30 天', '5 个 campaign，含 1 支影片、广告图、懒人包']])
-    + T('品牌配套', [['基础方案', 'RM1,299', '广告图、Carousel、短视频各 1'], ['进阶方案', 'RM2,099', '5 个 content，两个月拍摄 1 次'], ['高阶方案', 'RM4,099', '12 个 content，每月拍摄 1 次，含 Landing Page']]);
+  const show = t => { renderPackages($('pkgs'), t); document.querySelectorAll('#ptype button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === t)); };
+  $('ptype').onclick = e => { if (e.target.dataset.p) show(e.target.dataset.p); }; show('ads');
 })();
