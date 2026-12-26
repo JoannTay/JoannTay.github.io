@@ -12,23 +12,32 @@
 <div class="nums" id="nums"></div>
 <div class="day"><span>昨天 <b>4 个询问</b> · RM51.20</span><span>今天到现在 <b>2 个询问</b>（暂计）</span><span class="eg">示例</span></div>
 </div></div>
-<nav class="tabs" aria-label="页面目录"><div class="wrap"><a href="#ads">在投广告</a><a href="#trend">走势</a><a href="#progress">进度</a><a href="#reports">报告</a><a href="#plan">配套续期</a></div></nav>
+<nav class="tabs" aria-label="页面目录"><div class="wrap"><a href="#ads">在投广告</a><a href="#upload">交素材</a><a href="#trend">走势</a><a href="#progress">进度</a><a href="#reports">周报</a><a href="#plan">配套</a></div></nav>
 <main class="wrap">
 <section id="ads"><h2>现在帮你带客的 4 条广告</h2><p>上周的成绩，询问最多的排前面。</p><div class="ads" id="adlist"></div><p class="note" id="reach"></p>
-<div class="advice"><h3>我们的建议：1 月补 1–2 张新图 <span class="eg">示例建议</span></h3><p>「频繁跳闸检查」华文图连续四周越来越贵，看过的人可能已经看腻了。影片上周还比较稳，先不用重拍。</p>
-<div class="steps4" id="rise"></div>
-<div class="btns"><a class="btn p" target="_blank" rel="noopener" href="https://api.whatsapp.com/send/?phone=601139990357&text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%98%AF%E5%AE%8F%E4%BC%9F%E7%94%B5%E6%B0%94%EF%BC%8C%E6%83%B3%E8%AE%A8%E8%AE%BA%201%20%E6%9C%88%E7%9A%84%E6%96%B0%E5%9B%BE%E7%89%87%E7%B4%A0%E6%9D%90%E3%80%82">我想做新图</a><button class="btn" id="keep">先继续投</button></div></div></section>
+<div class="why"><h3>为什么最近贵了一点？</h3>
+<p>年底圣诞和新年，很多商家同时投广告，大家抢同样的位置，价格通常会比平时高。这是常见的情况，我们每周都在看着。</p>
+<ul><li><b>展示价格上涨</b>你的「频繁跳闸检查」华文图，每展示 1,000 次，两周前是 RM15.70，上周是 RM20.60。</li><li><b>同行也在投</b>我们 12/26 查了 Meta 公开的广告资料库，全马大约有 27 家电工同行在投广告，合计至少 120 条。服务柔佛的有 5 家。</li></ul></div>
+<div class="advice"><h3>1 月建议：换一批新内容 <span class="eg">示例建议</span></h3><p>这批图片从 11/23 用到现在，差不多该换新了。三样一起更新，可以同时试不同的内容，看哪一种带来最多询问。</p>
+<ul class="set"><li><b>单图</b>一眼看懂你做什么</li><li><b>懒人包</b>几张图讲清楚一个问题</li><li><b>影片</b>拍真实施工前后</li></ul>
+<div class="btns"><a class="btn p" target="_blank" rel="noopener" href="https://api.whatsapp.com/send/?phone=601139990357&amp;text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%98%AF%E5%AE%8F%E4%BC%9F%E7%94%B5%E6%B0%94%EF%BC%8C%E6%83%B3%E4%BA%86%E8%A7%A3%201%20%E6%9C%88%E7%9A%84%E6%96%B0%E5%86%85%E5%AE%B9%EF%BC%88%E5%8D%95%E5%9B%BE%E3%80%81%E6%87%92%E4%BA%BA%E5%8C%85%E3%80%81%E5%BD%B1%E7%89%87%EF%BC%89%E3%80%82">我想更新内容</a><button class="btn" id="keep">先继续投</button></div></div></section>
+<section id="upload"><h2>你有新素材，直接交给我们投</h2><p>施工照片、影片都可以。你上传，我们检查和整理，再帮你投放。<span class="eg">示例，demo 不会真的送出</span></p>
+<form class="up" id="upform"><label class="drop" for="file"><b>选照片或影片</b><span>可以一次选几个。影片拍直的，施工前和施工后都拍</span></label><input id="file" type="file" accept="image/*,video/*" multiple>
+<div class="picked" id="picked" aria-live="polite"></div>
+<label for="memo">这些是什么工程？</label><textarea id="memo" rows="2" placeholder="例：Mount Austin 新餐厅拉电，上个星期做好"></textarea>
+<button class="btn p" type="submit">交给 Deep Build</button><p class="err" id="uperr" role="alert"></p></form>
+<div class="log up-log" id="uplog"><div><span>12/22</span><span>新餐厅施工照片，6 张<br><span class="tag warn">我们在整理</span> <span class="eg">示例</span></span></div><div><span>12/15</span><span>DB Box 更换影片，1 支<br><span class="tag ok">已经在投</span> <span class="eg">示例</span></span></div></div></section>
 <section id="trend"><h2>最近 8 周的走势</h2><p>询问多、单价低就是好。点一下每一周可以看详细数字。</p><div class="charts"><div class="chart" id="c1"><h3>每周询问数</h3><p>有多少人发讯息来问</p></div><div class="chart" id="c2"><h3>每个询问多少钱</h3><p>广告费 ÷ 询问数，RM</p></div></div></section>
 <section id="progress"><h2>现在做到「投放中」</h2><p>你这个月是纯广告投放，所以没有策划书和制作阶段。</p>
-<ol class="flow"><li class="done"><b>素材准备好</b>沿用 10 月、11 月素材</li><li class="done"><b>广告设置</b>11/23 换上新素材</li><li class="now"><b>投放中</b>每周检查和调整</li><li><b>月底检查</b>12/29，决定 1 月要不要新素材 <span class="eg">示例</span></li></ol>
+<ol class="flow"><li class="done"><b>素材准备好</b>沿用 10 月、11 月素材</li><li class="done"><b>广告设置</b>11/23 换上新素材</li><li class="now"><b>投放中</b>每周检查和调整</li><li><b>月底检查</b>12/29，跟你讨论 1 月的新内容 <span class="eg">示例</span></li></ol>
 <div class="log"><div><span>12/21</span><span>12/14–12/20 周报完成</span></div><div><span>12/14</span><span>12/7–12/13 周报完成</span></div><div><span>11/23</span><span>上线 2 张新图和 1 支新影片</span></div></div>
 <p class="note">目前不用你处理。有需要你确认的事，会写在这里。</p></section>
-<section id="reports"><h2>周报和 Ads Statement</h2><p>每周一更新，Deep Build 看过才放上来。</p><div id="weeks"></div>
-<div class="log" style="margin-top:26px"><div style="grid-template-columns:1fr auto"><span style="color:var(--ink)"><b>11 月 Ads Statement</b><br><small style="color:var(--mut)">Meta 从你的卡扣的广告费，以 Meta 官方账单为准</small></span><b>RM1,582.63</b></div></div><p class="note">正式版可以在这里下载周报和账单 PDF。</p></section>
+<section id="reports"><h2>每周报告</h2><p>每周一更新，Deep Build 看过才放上来。</p><div id="weeks"></div><button class="btn" id="more" style="margin-top:16px"></button></section>
 <section id="plan"><h2>配套和续期</h2><p>广告费由你的卡直接付给 Meta，下面只是 Deep Build 的服务费。</p>
 <div class="kv"><div><span>目前配套</span><b>纯广告投放</b><small>每周分析和调整</small></div><div><span>广告系列</span><b>已用 2 个，最多 3 个</b><small>带询问 1 个，做曝光 1 个</small></div><div><span>这一期</span><b>12/1 – 12/31</b><small>下一期 1/1 开始</small></div></div>
 <h3 style="margin-bottom:12px">1 月续期 <span class="eg">示例</span></h3>
-<ol class="flow"><li class="now"><b>寄 invoice</b>12/29 发到你的 Email</li><li><b>你转账</b>1/1 之前，银行转账</li><li><b>我们核对</b>Deep Build 人工确认收款</li><li><b>续期完成</b>广告继续跑，不会停</li></ol></section>
+<ol class="flow"><li class="now"><b>寄 invoice</b>12/29 发到你的 Email</li><li><b>你转账</b>1/1 之前，银行转账</li><li><b>我们核对</b>Deep Build 人工确认收款</li><li><b>续期完成</b>广告继续跑，不会停</li></ol>
+<h3 class="oth">想做多一点？其他配套</h3><p class="note" style="margin:2px 0 14px">不用换也可以。你现在的配套已经包括投放和每周分析，下面的会多帮你做内容。</p><div class="opts"><div class="opt"><div class="oh"><h4>STARTER</h4><span class="tag">推荐</span></div><p>希望持续投广告，并定期更新内容</p><div class="pr"><b>RM1,099</b> / 30 天</div><ul><li>1 支影片 + 广告图 + 懒人包</li><li>最多 5 个 campaign</li><li>高转化广告文案</li><li>每周广告分析和汇报</li></ul><a class="btn" target="_blank" rel="noopener" href="https://api.whatsapp.com/send/?phone=601139990357&amp;text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%98%AF%E5%AE%8F%E4%BC%9F%E7%94%B5%E6%B0%94%EF%BC%8C%E6%83%B3%E4%BA%86%E8%A7%A3%E3%80%8CSTARTER%E3%80%8D%E9%85%8D%E5%A5%97%E3%80%82">了解 STARTER</a></div><div class="opt"><div class="oh"><h4>基础方案</h4></div><p>精准曝光，获取第一批客户</p><div class="pr"><b>RM1,299</b>  <s>原价 RM1,999</s></div><ul><li>广告设计图、Carousel、广告短视频各 1</li><li>内容策略规划</li><li>广告管理追踪</li></ul><a class="btn" target="_blank" rel="noopener" href="https://api.whatsapp.com/send/?phone=601139990357&amp;text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%98%AF%E5%AE%8F%E4%BC%9F%E7%94%B5%E6%B0%94%EF%BC%8C%E6%83%B3%E4%BA%86%E8%A7%A3%E3%80%8C%E5%9F%BA%E7%A1%80%E6%96%B9%E6%A1%88%E3%80%8D%E9%85%8D%E5%A5%97%E3%80%82">了解基础方案</a></div><div class="opt"><div class="oh"><h4>进阶方案</h4></div><p>稳定获客，建立品牌影响力</p><div class="pr"><b>RM2,099</b>  <s>原价 RM3,399</s></div><ul><li>5 个 Content，两个月拍摄 1 次</li><li>月度营销策略</li><li>广告管理，每周汇报</li><li>管理 FB、IG、小红书</li></ul><a class="btn" target="_blank" rel="noopener" href="https://api.whatsapp.com/send/?phone=601139990357&amp;text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%98%AF%E5%AE%8F%E4%BC%9F%E7%94%B5%E6%B0%94%EF%BC%8C%E6%83%B3%E4%BA%86%E8%A7%A3%E3%80%8C%E8%BF%9B%E9%98%B6%E6%96%B9%E6%A1%88%E3%80%8D%E9%85%8D%E5%A5%97%E3%80%82">了解进阶方案</a></div><div class="opt"><div class="oh"><h4>高阶方案</h4></div><p>连锁店，打造长期增长系统</p><div class="pr"><b>RM4,099</b>  <s>原价 RM5,399</s></div><ul><li>12 个 Content，每月拍摄 1 次</li><li>全方面品牌营销战略</li><li>Landing Page</li><li>社交平台全面管理</li></ul><a class="btn" target="_blank" rel="noopener" href="https://api.whatsapp.com/send/?phone=601139990357&amp;text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%98%AF%E5%AE%8F%E4%BC%9F%E7%94%B5%E6%B0%94%EF%BC%8C%E6%83%B3%E4%BA%86%E8%A7%A3%E3%80%8C%E9%AB%98%E9%98%B6%E6%96%B9%E6%A1%88%E3%80%8D%E9%85%8D%E5%A5%97%E3%80%82">了解高阶方案</a></div></div></section>
 </main>
 <footer><div class="wrap">有问题直接 <a target="_blank" rel="noopener" href="https://api.whatsapp.com/send/?phone=601139990357">WhatsApp Deep Build</a>。「询问」是 Meta 记录到的新对话，不等于成交。</div></footer>
 <script src="../data/hongwei.js"></script><script src="../assets/hongwei.js"></script></body></html>

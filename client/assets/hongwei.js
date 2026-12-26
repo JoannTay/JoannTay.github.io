@@ -4,18 +4,16 @@
   const d = s => { const [, m, x] = s.split('-'); return `${+m}/${+x}`; };
   const range = x => `${d(x.start)}–${d(x.end)}`;
   $('h1').innerHTML = `上周有 <em>${w.leads} 个人</em>看了广告来问你`;
-  $('lead').textContent = `${range(w)}。比前一周少 ${p.leads - w.leads} 个，每个询问贵了 ${rm(w.cpl - p.cpl)}，主要是两张图片广告的询问少了。`;
+  $('lead').textContent = `${range(w)}。年底很多商家一起投广告，价格通常会比平时高，这是常见的情况。1 月我们建议换一批新内容。`;
   $('nums').innerHTML = [['询问', w.leads, `前一周 ${p.leads}`], ['花费', rm(w.spend), `前一周 ${rm(p.spend)}`], ['每个询问', rm(w.cpl), `前一周 ${rm(p.cpl)}`]]
     .map(([a, b, c]) => `<div><span>${a}</span><strong>${b}</strong><small>${c}</small></div>`).join('');
   // 广告
   const best = HW.ads.filter(a => a.leads > 2).sort((a, b) => a.cpl - b.cpl)[0];
   $('adlist').innerHTML = HW.ads.map(a => {
-    const t = a === best ? ['ok', '上周最好'] : a.leads <= 2 ? ['', '询问太少，先观察'] : a.rising ? ['warn', '连续变贵'] : null;
+    const t = a === best ? ['ok', '上周最好'] : a.leads <= 2 ? ['', '上周较少，继续观察'] : a.rising ? ['warn', '1 月建议更新'] : null;
     return `<div class="ad">${a.img ? `<img src="../assets/hw/${a.img}" alt="" width="64" height="64">` : `<div class="ph">${a.title.split(" · ")[1]}</div>`}<div><b>${a.title}</b><small>花费 ${rm(a.spend)}</small>${t ? `<br><span class="tag ${t[0]}">${t[1]}</span>` : ''}</div><div class="r"><strong>${a.leads} 个询问</strong><small>每个 ${rm(a.cpl)}</small></div></div>`;
   }).join('');
   $('reach').textContent = `另外有 ${w.reachAds} 条曝光广告，上周花了 ${rm(w.reachSpend)}，作用是让更多人看到你，不算询问。`;
-  const r = HW.ads.find(a => a.rising);
-  if (r) $('rise').innerHTML = `<span>每个询问：</span>` + r.history.map((v, i) => i === r.history.length - 1 ? `<b>${rm(v)}</b>` : `<span>${rm(v)}</span><span aria-hidden="true">→</span>`).join('');
   $('keep').onclick = e => { e.target.textContent = '已选：先继续投（demo 不会送出）'; e.target.disabled = true; };
   // 图表：两张各一个指标，不用双轴
   function chart(id, key, type) {
@@ -41,7 +39,20 @@
   chart('c1', 'leads', 'bar'); chart('c2', 'cpl', 'line');
   // 周报
   const name = n => (HW.ads.find(a => a.name === n) || {}).title || ({ 'VID WB CN': '拉电 · 华文影片（旧）', 'IMG CN 2.0': '新店拉电 · 华文图', 'VID CN NOV': '找电工 · 华文影片' })[n] || n;
-  $('weeks').innerHTML = [...W].reverse().map((x, i) => `<details${i ? '' : ' open'}><summary><b>${range(x)}</b><span>${x.leads} 个询问 · 每个 ${rm(x.cpl)}</span></summary><div class="scroll"><table><thead><tr><th>广告</th><th class="n">询问</th><th class="n">花费</th><th class="n">每个询问</th></tr></thead><tbody>${x.ads.map(a => `<tr><td>${name(a.name)}</td><td class="n">${a.leads}</td><td class="n">${rm(a.spend)}</td><td class="n">${rm(a.cpl)}</td></tr>`).join('')}</tbody></table></div></details>`).join('');
+  $('weeks').innerHTML = [...W].reverse().map((x, i) => `<details${i ? '' : ' open'}${i > 1 ? ' hidden' : ''}><summary><b>${range(x)}</b><span>${x.leads} 个询问 · 每个 ${rm(x.cpl)}</span></summary><div class="scroll"><table><thead><tr><th>广告</th><th class="n">询问</th><th class="n">花费</th><th class="n">每个询问</th></tr></thead><tbody>${x.ads.map(a => `<tr><td>${name(a.name)}</td><td class="n">${a.leads}</td><td class="n">${rm(a.spend)}</td><td class="n">${rm(a.cpl)}</td></tr>`).join('')}</tbody></table></div></details>`).join('');
+  const old = [...document.querySelectorAll('#weeks details[hidden]')];
+  $('more').textContent = `查看更多（还有 ${old.length} 周）`;
+  $('more').onclick = () => { old.forEach(x => x.hidden = false); $('more').hidden = true; old[0].querySelector('summary').focus(); };
+  // 交素材：demo 只在这个浏览器里预览，不上传
+  let files = [];
+  $('file').onchange = e => { files = [...e.target.files]; $('uperr').textContent = '';
+    $('picked').replaceChildren(...files.map(f => { const v = f.type.startsWith('video'), m = document.createElement(v ? 'video' : 'img'); m.src = URL.createObjectURL(f); if (v) { m.muted = true; m.preload = 'metadata'; } else m.alt = f.name; return m; })); };
+  $('upform').onsubmit = e => { e.preventDefault();
+    if (!files.length) { $('uperr').textContent = '还没选照片或影片。'; return; }
+    const n = files.filter(f => f.type.startsWith('video')).length, m = files.length - n, row = document.createElement('div');
+    row.innerHTML = '<span>刚刚</span><span><span></span><br><span class="tag">已收到，等我们检查</span> <span class="eg">示例</span></span>';
+    row.children[1].firstChild.textContent = ($('memo').value.trim() || '没有写说明') + '，' + [m && `照片 ${m} 张`, n && `影片 ${n} 支`].filter(Boolean).join('、');
+    $('uplog').prepend(row); files = []; e.target.reset(); $('picked').replaceChildren(); };
   // 目录高亮
   const links = [...document.querySelectorAll('nav.tabs a')], secs = links.map(a => document.querySelector(a.hash));
   const mark = () => { let k = 0; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < 120) k = i; }); links.forEach((a, i) => a.classList.toggle('on', i === k)); };

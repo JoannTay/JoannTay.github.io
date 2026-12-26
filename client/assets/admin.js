@@ -5,12 +5,13 @@
     ['核对转账', '示例客户 B · STARTER RM1,099，客户说已转账', '确认收到'],
     ['发 1 月 invoice', '宏伟 1/1 续期，12/29 前要发出去', '看过，寄出'],
     ['审上周周报', '示例客户 A · 12/14–12/20', '看过，放上去'],
-    ['建议宏伟做新素材', `近 3 周每个询问 ${rm(t.recent)}，之前 4 周 ${rm(t.before)}，贵了 ${Math.round(t.change * 100)}%`, '发建议给客户']];
+    ['建议宏伟 1 月更新内容', `近 3 周每个询问 ${rm(t.recent)}，之前 4 周 ${rm(t.before)}，高 ${Math.round(t.change * 100)}%。建议单图、懒人包、影片一起更新`, '发建议给客户'],
+    ['客户交了新素材', '示例客户 A · 照片 6 张，等你们检查', '检查过，安排投放']];
   const draw = () => { $('cnt').textContent = `${todo.length} 件事`;
     $('todo').innerHTML = todo.length ? todo.map((x, i) => `<div><span><b>${x[0]}</b><small>${x[1]}</small></span><button class="btn" data-i="${i}">${x[2]}</button></div>`).join('') : '<p class="note" style="padding:14px 0">今天都处理完了。</p>'; };
   $('todo').onclick = e => { const i = e.target.dataset.i; if (i != null) { todo.splice(+i, 1); draw(); } }; draw();
   const C = [
-    { n: '宏伟电气', s: '真实数据', p: '纯广告投放', g: '广告', st: '投放中', l: w.leads, c: rm(w.cpl), d: '1/1', k: ['warn', '素材变贵'], h: 'hongwei/' },
+    { n: '宏伟电气', s: '真实数据', p: '纯广告投放', g: '广告', st: '投放中', l: w.leads, c: rm(w.cpl), d: '1/1', k: ['warn', '建议更新内容'], h: 'hongwei/' },
     { n: '示例客户 A', s: '美容院', p: '进阶方案', g: '品牌', st: '待客户确认', l: 41, c: 'RM13.20', d: '1/8', k: ['ok', '正常'] },
     { n: '示例客户 B', s: '咖啡馆', p: 'STARTER', g: '广告', st: '投放中', l: 26, c: 'RM9.80', d: '12/28', k: ['warn', '等核对转账'] },
     { n: '示例客户 C', s: '补习中心', p: '高阶方案', g: '品牌', st: '制作中', l: 58, c: 'RM11.40', d: '1/15', k: ['ok', '正常'] },
