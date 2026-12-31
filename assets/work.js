@@ -26,7 +26,7 @@ const EN = {
   "运动 · 健身科普": "Fitness · Explainer", "中医 · 服务介绍": "TCM · Service Intro", "教育 · 课程介绍": "Education · Course Intro",
   "宠物 · 门店介绍": "Pet · Store Intro", "电工 · 服务介绍": "Electrical · Service Intro", "运动 · 门店介绍": "Fitness · Gym Tour",
   "电工 · 案例展示": "Electrical · Case Study", "产品 · 品牌故事": "Product · Brand Story", "中医 · 小红书风格": "TCM · Xiaohongshu Style", "教育 · 品牌介绍": "Education · Brand Story", "宠物 · 品牌介绍": "Pet · Brand Story",
-  "运动 · 客户见证": "Fitness · Testimonial", "中医 · 客户见证": "TCM · Testimonial", "运动 · 科普知识": "Fitness · Explainer", "纯 AI 制作": "100% AI-made",
+  "运动 · 客户见证": "Fitness · Testimonial", "中医 · 客户见证": "TCM · Testimonial", "瑜伽 · 体验课推广": "Yoga · Trial Class Ad", "产品 · 节日预告": "Product · Festive Teaser", "运动 · Walk-in 推广": "Fitness · Walk-In Ad", "运动 · 科普知识": "Fitness · Explainer", "纯 AI 制作": "100% AI-made",
   "纯 AI 制作的招生影片": "Recruitment videos made entirely with AI",
   "这两支 AEG 学员招募影片全程用 AI 制作，没有实地拍摄。卡通画面更能抓住小学生的注意力，吸引他们报名；客户反馈影片质量更高，互动效果也很好。": "These two AEG recruitment videos were made end to end with AI, with no on-site filming. The animated look grabs primary-school kids' attention and gets them to sign up, and the client says the quality is higher and the engagement is great."
 };
@@ -70,7 +70,7 @@ function cardHTML(it, i, type) {
       <div class="work-info"><div class="work-client">${esc(it.client || 'Deep Build')}</div><div class="work-title">${esc(titleOf(it) || '—')}</div></div></div>`;
   }
   // wide (landscape) videos use the larger thumbnail so a full-width card stays sharp
-  const cover = type === 'videos' ? `https://img.youtube.com/vi/${esc(it.youtube)}/${it.wide ? 'maxresdefault' : 'hqdefault'}.jpg`
+  const cover = type === 'videos' ? (it.cover || `https://img.youtube.com/vi/${esc(it.youtube)}/${it.wide ? 'maxresdefault' : 'hqdefault'}.jpg`)
     : type === 'ads' ? it.img : (it.cover || it.imgs[0]);
   const overlay = type === 'videos' ? `<div class="work-play">${ICONS.play}</div>`
     : type === 'carousels' ? `<div class="work-badge">${ICONS.stack.replace('<svg', '<svg width="11" height="11"')} ${it.imgs.length}</div>` : '';

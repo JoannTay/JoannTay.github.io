@@ -177,3 +177,7 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:36px
 @keyframes wmSpin{from{opacity:0;transform:scale(0.3) rotate(-90deg)}}
 @media(prefers-reduced-motion:reduce){.wordmark .wm-big,.wordmark .wm-script,.wordmark .wm-burst{animation:none}}
 @media(max-width:640px){.wm-script{-webkit-text-stroke:6px #fff}}
+/* vertical videos: play button sits in the corner so it does not cover the cover title */
+#work-grid[data-type="videos"] .work-card:not(.is-wide) .work-play{inset:auto 12px 12px auto;background:none}
+#work-grid[data-type="videos"] .work-card:not(.is-wide) .work-play svg{flex:none;width:44px;height:44px;padding:13px}
+@media(max-width:600px){#work-grid[data-type="videos"] .work-card:not(.is-wide) .work-play{inset:auto 8px 8px auto}#work-grid[data-type="videos"] .work-card:not(.is-wide) .work-play svg{width:34px;height:34px;padding:10px}}
