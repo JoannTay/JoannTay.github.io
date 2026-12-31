@@ -242,9 +242,8 @@ html[lang="en"] .service-card h3{margin-bottom:10px}
 .work-tile{display:flex;flex-direction:column;background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:border-color 0.3s,transform 0.25s,box-shadow 0.3s}
 .work-tile:hover{border-color:rgba(37,99,235,0.4);transform:translateY(-5px);box-shadow:var(--shadow-hover)}
 .work-cover{position:relative;aspect-ratio:4/3;overflow:hidden}
-.work-cover-video{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:var(--navy)}
-.work-cover-video img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s}
-.work-tile:hover .work-cover-video img{transform:scale(1.06)}
+.work-cover-video{background:linear-gradient(145deg,#0f1b4d,#1e40af)}
+.work-cover-video .ad-fan img{width:31%;aspect-ratio:9/16}
 .work-cover-ads{background:linear-gradient(145deg,#2563eb,#1E40AF);display:flex;align-items:center;justify-content:center}
 .work-cover-carousel{background:linear-gradient(145deg,#FBFDF0,#fff3c4);display:flex;align-items:center;justify-content:center}
 .work-cover-icon{position:absolute;right:14px;bottom:14px;width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(250,204,21,0.45);transition:transform 0.25s}
@@ -539,6 +538,7 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:48px
    if sections are moved. */
 #about,#formula,#work,#compare,#faq{background:var(--surface)}
 #team,#ads,#results,#why,#workflow{background:#fff}
+#chats[hidden] + #why{padding-top:20px}
 
 /* ===== MOTION ===== */
 .reveal{opacity:0}
@@ -613,6 +613,7 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:48px
         <div class="logo-chip">春秋堂中医馆</div>
         <div class="logo-chip">Furry Paws & Tails</div>
         <div class="logo-chip">Hong Wei Electrical</div>
+        <div class="logo-chip">Surya Yoga</div>
         <div class="logo-chip">天悦行</div>
         <div class="logo-chip">苏小弟</div>
         <div class="logo-chip">Enli Studio</div>
@@ -626,6 +627,7 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:48px
         <div class="logo-chip">春秋堂中医馆</div>
         <div class="logo-chip">Furry Paws & Tails</div>
         <div class="logo-chip">Hong Wei Electrical</div>
+        <div class="logo-chip">Surya Yoga</div>
         <div class="logo-chip">天悦行</div>
         <div class="logo-chip">苏小弟</div>
         <div class="logo-chip">Enli Studio</div>
@@ -826,9 +828,11 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:48px
     <div class="work-grid">
       <a href="work-videos.html" class="work-tile">
         <div class="work-cover work-cover-video">
-          <img src="https://img.youtube.com/vi/bv_3tgTBc0A/hqdefault.jpg" alt="">
-          <img src="https://img.youtube.com/vi/ALwvkMLJmKQ/hqdefault.jpg" alt="">
-          <img src="https://img.youtube.com/vi/PRK0Ee0Ol3g/hqdefault.jpg" alt="">
+          <div class="ad-fan">
+            <img src="images/work/videos/step1-coach.jpg" alt="" loading="lazy">
+            <img src="images/work/videos/tcm-posture.jpg" alt="" loading="lazy">
+            <img src="images/work/videos/unclesun-poonchoi.jpg" alt="" loading="lazy">
+          </div>
           <span class="work-cover-icon"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6,3 20,12 6,21"/></svg></span>
         </div>
         <div class="work-tile-info">
@@ -903,17 +907,18 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:48px
 </section>
 
 <!-- CHATS · 真实沟通记录 -->
-<section id="chats">
+<!-- 暂时隐藏：截图准备好后，把下面的 hidden 删掉就会重新显示 -->
+<section id="chats" hidden>
   <div class="chats-inner">
     <div class="section-label">Real Clients</div>
     <h2 class="section-title">真实客户沟通记录</h2>
     <p class="section-sub">每一次调整、每一个问题，我们都和客户一起面对。</p>
     <div class="chat-stage" id="chat-stage">
       <!-- 聊天截图：把图片命名为 chat-1.jpg ~ chat-4.jpg 放进 images/chats/ 即可自动显示 -->
-      <div class="chat-slide"><img src="images/chats/chat-1.jpg" alt="客户沟通记录 1" onload="this.nextElementSibling.remove()" onerror="this.remove()"><div class="chat-ph"><i></i><i class="me"></i><i></i><i class="me"></i><span class="coming-soon">Coming Soon</span></div></div>
-      <div class="chat-slide"><img src="images/chats/chat-2.jpg" alt="客户沟通记录 2" onload="this.nextElementSibling.remove()" onerror="this.remove()"><div class="chat-ph"><i></i><i class="me"></i><i></i><i class="me"></i><span class="coming-soon">Coming Soon</span></div></div>
-      <div class="chat-slide"><img src="images/chats/chat-3.jpg" alt="客户沟通记录 3" onload="this.nextElementSibling.remove()" onerror="this.remove()"><div class="chat-ph"><i></i><i class="me"></i><i></i><i class="me"></i><span class="coming-soon">Coming Soon</span></div></div>
-      <div class="chat-slide"><img src="images/chats/chat-4.jpg" alt="客户沟通记录 4" onload="this.nextElementSibling.remove()" onerror="this.remove()"><div class="chat-ph"><i></i><i class="me"></i><i></i><i class="me"></i><span class="coming-soon">Coming Soon</span></div></div>
+      <div class="chat-slide"><img loading="lazy" src="images/chats/chat-1.jpg" alt="客户沟通记录 1" onload="this.nextElementSibling.remove()" onerror="this.remove()"><div class="chat-ph"><i></i><i class="me"></i><i></i><i class="me"></i><span class="coming-soon">Coming Soon</span></div></div>
+      <div class="chat-slide"><img loading="lazy" src="images/chats/chat-2.jpg" alt="客户沟通记录 2" onload="this.nextElementSibling.remove()" onerror="this.remove()"><div class="chat-ph"><i></i><i class="me"></i><i></i><i class="me"></i><span class="coming-soon">Coming Soon</span></div></div>
+      <div class="chat-slide"><img loading="lazy" src="images/chats/chat-3.jpg" alt="客户沟通记录 3" onload="this.nextElementSibling.remove()" onerror="this.remove()"><div class="chat-ph"><i></i><i class="me"></i><i></i><i class="me"></i><span class="coming-soon">Coming Soon</span></div></div>
+      <div class="chat-slide"><img loading="lazy" src="images/chats/chat-4.jpg" alt="客户沟通记录 4" onload="this.nextElementSibling.remove()" onerror="this.remove()"><div class="chat-ph"><i></i><i class="me"></i><i></i><i class="me"></i><span class="coming-soon">Coming Soon</span></div></div>
       <button class="chat-arrow chat-prev" onclick="chatGo(-1)" aria-label="Previous">‹</button>
       <button class="chat-arrow chat-next" onclick="chatGo(1)" aria-label="Next">›</button>
     </div>
