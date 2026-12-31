@@ -12,7 +12,7 @@
 <link rel="canonical" href="https://deepbuild.com.my/work-videos.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Mrs+Saint+Delafield&family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/work.css?v=10">
+<link rel="stylesheet" href="assets/work.css?v=11">
 </head>
 <body>
 
@@ -38,6 +38,7 @@
 
 <section class="work-body">
   <div class="work-inner">
+    <div class="work-grid" id="work-grid"></div>
     <div class="ai-feature">
       <div class="ai-head">
         <span class="ai-chip">✦ 纯 AI 制作</span>
@@ -46,7 +47,6 @@
       </div>
       <div class="work-grid work-grid-ai" id="work-grid-ai"></div>
     </div>
-    <div class="work-grid" id="work-grid"></div>
   </div>
 </section>
 
@@ -78,27 +78,30 @@
 // ===== 视频列表 =====
 // 新增视频：复制一行，youtube 填 YouTube 链接里 v= / shorts/ / youtu.be/ 后面那串 ID
 // 直版视频一排 3 个；横版视频加 wide: true
-// 加 ai: true 的视频会放进最上面「纯 AI 制作」那一块，并在封面打上 AI 标签
+// 加 ai: true 的视频会放进实拍视频下面「纯 AI 制作」那一块
 // 排序原则：相邻两个不放同一个客户，最有代表性的放最前面
 window.WORK = {
   type: 'videos',
   items: [
-    { youtube: '5hKpR5sl0X4', client: 'AEG',                 tag: '教育 · 品牌介绍', title: 'STEM 学员招募',   titleEn: 'STEM Student Recruitment',  wide: true, ai: true },
-    { youtube: 'M_Exr0lAUo4', client: 'AEG',                 tag: '教育 · 品牌介绍', title: 'DRONE 学员招募',  titleEn: 'Drone Student Recruitment', wide: true, ai: true },
     { youtube: 'bv_3tgTBc0A', client: 'Step 1 Impian Emas',  tag: '运动 · 品牌介绍', title: '宝藏女教练',      titleEn: 'Meet Our Star Coach' },
     { youtube: 'ALwvkMLJmKQ', client: '春秋堂中医馆',        tag: '中医 · 营销广告', title: '整骨过程 + Q&A',  titleEn: 'Bone-Setting Process + Q&A' },
-    { youtube: 'PRK0Ee0Ol3g', client: 'Uncle Sun',           tag: '产品 · 营销广告', title: 'Bundle Package', titleEn: 'Bundle Package' },
+    { youtube: 'zxYD-GBSnWc', client: 'Uncle Sun',           tag: '产品 · 营销广告', title: '新年至尊盆菜',    titleEn: 'CNY Premium Poon Choi' },
     { youtube: 'FR5o6DvnQvU', client: 'Hong Wei Electrical', tag: '电工 · 营销广告', title: 'Before / After 广告', titleEn: 'Before / After Ad' },
     { youtube: 'bx8-jKhf38Q', client: 'Step 1 Impian Emas',  tag: '运动 · 客户见证', title: '客户快问快答',    titleEn: 'Member Quick-Fire Q&A' },
+    { youtube: 'CvyjtsD0aLk', client: '春秋堂中医馆',        tag: '中医 · 客户见证', title: '男士体态平衡体验', titleEn: "A Client's Posture Balance Session" },
+    { youtube: 'PRK0Ee0Ol3g', client: 'Uncle Sun',           tag: '产品 · 营销广告', title: 'Bundle Package', titleEn: 'Bundle Package' },
     { youtube: 'P3kmmLAsiTo', client: 'Furry Paws & Tails',  tag: '宠物 · 品牌介绍', title: '门店介绍',        titleEn: 'Store Tour' },
+    { youtube: 'RlAPiFDGy8A', client: 'Step 1 Impian Emas',  tag: '运动 · 科普知识', title: '皮肤松弛与健身',  titleEn: 'Sagging Skin & Strength Training' },
     { youtube: '7W9Ll-6S4DI', client: 'AEG',                 tag: '教育 · 品牌介绍', title: 'AEG Vlog',       titleEn: 'AEG Vlog' },
     { youtube: 'vBhyFP-QeuA', client: '春秋堂中医馆',        tag: '中医 · 营销广告', title: '徒手整脸',        titleEn: 'Hands-On Face Sculpting' },
     { youtube: 'v3RQtXxhhts', client: 'Step 1 Studio',       tag: '运动 · 营销广告', title: 'HIIT 课程',       titleEn: 'HIIT Classes' },
     { youtube: 'xCX2qbOcuZU', client: 'Uncle Sun',           tag: '产品 · 科普知识', title: 'MY KASIH 科普',   titleEn: 'MY KASIH Explainer' },
-    { youtube: '1FG4sKkSs2I', client: 'Step 1 Impian Emas',  tag: '运动 · 客户见证', title: '我以前很害怕健身', titleEn: 'I Used to Be Scared of the Gym' }
+    { youtube: '1FG4sKkSs2I', client: 'Step 1 Impian Emas',  tag: '运动 · 客户见证', title: '我以前很害怕健身', titleEn: 'I Used to Be Scared of the Gym' },
+    { youtube: '5hKpR5sl0X4', client: 'AEG',                 tag: '教育 · 品牌介绍', title: 'STEM 学员招募',   titleEn: 'STEM Student Recruitment',  wide: true, ai: true },
+    { youtube: 'M_Exr0lAUo4', client: 'AEG',                 tag: '教育 · 品牌介绍', title: 'DRONE 学员招募',  titleEn: 'Drone Student Recruitment', wide: true, ai: true }
   ]
 };
 </script>
-<script src="assets/work.js?v=10"></script>
+<script src="assets/work.js?v=11"></script>
 </body>
 </html>
